@@ -1,7 +1,8 @@
 <?php
 
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
 
 session_start();
 
@@ -165,16 +166,16 @@ try
 
     $mail->send();
 
-    $_SESSION["success"] = "Votre message a été envoyé avec succès.";
+    $_SESSION["contact_success"] = "Votre message a été envoyé avec succès.";
 
     header("Location: " . app_url("contact"));
     exit();
 }
 catch(Exception $e)
 {
-     $_SESSION["contact_error"] =
-        "Erreur lors de l'envoi du message : " .
-        $e->getMessage();
+    error_log("Contact form mail error: " . $e->getMessage());
+    $_SESSION["contact_error"] =
+        "Le message n'a pas pu être envoyé pour le moment. Veuillez réessayer ultérieurement.";
 
     header("Location: " . app_url("contact"));
     exit();
